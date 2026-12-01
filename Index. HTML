@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTools 24 - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f7fb;color:#172033}
+header{background:#fff;padding:22px;text-align:center}
+header h1{color:#2563eb;margin:0}
+header p{color:#64748b}
+.search{width:90%;max-width:500px;padding:14px;margin:15px auto;display:block;border:1px solid #ddd;border-radius:10px}
+.container{max-width:1000px;margin:auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:white;padding:22px 10px;text-align:center;border-radius:14px;box-shadow:0 2px 10px #0001}
+.card span{font-size:30px}
+.card h3{font-size:16px}
+.card button{background:#2563eb;color:white;border:0;padding:10px 15px;border-radius:7px}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SmartTools 24</h1>
+<p>Free Online Tools for Everyone</p>
+</header>
+
+<input class="search" id="search" placeholder="Search tools..." oninput="filterTools()">
+
+<div class="container">
+<div class="grid" id="tools">
+
+<div class="card"><span>🔐</span><h3>Password Generator</h3><button onclick="password()">Open Tool</button></div>
+
+<div class="card"><span>🔢</span><h3>QR Code Generator</h3><button onclick="qr()">Open Tool</button></div>
+
+<div class="card"><span>📝</span><h3>Word Counter</h3><button onclick="words()">Open Tool</button></div>
+
+<div class="card"><span>🔠</span><h3>Case Converter</h3><button onclick="convert()">Open Tool</button></div>
+
+<div class="card"><span>🎨</span><h3>Color Picker</h3><button onclick="color()">Open Tool</button></div>
+
+<div class="card"><span>📅</span><h3>Age Calculator</h3><button onclick="age()">Open Tool</button></div>
+
+</div>
+</div>
+
+<footer>
+<p>About Us | Contact | Privacy Policy</p>
+<p>© 2026 SmartTools 24. All Rights Reserved.</p>
+</footer>
+
+<script>
+function password(){
+let p=Array.from({length:14},()=> "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$"[Math.floor(Math.random()*64)]).join("");
+alert("Your Password: "+p);
+}
+function qr(){
+let t=prompt("Enter text or URL:");
+if(t)window.open("https://api.qrserver.com/v1/create-qr-code/?size=250x250&data="+encodeURIComponent(t));
+}
+function words(){
+let t=prompt("Enter your text:");
+if(t)alert("Words: "+t.trim().split(/\s+/).length+"\nCharacters: "+t.length);
+}
+function convert(){
+let t=prompt("Enter text:");
+if(t)alert("UPPERCASE: "+t.toUpperCase()+"\nlowercase: "+t.toLowerCase());
+}
+function color(){
+let w=window.open("","_blank");
+w.document.write('<input type="color" style="width:200px;height:100px"><h2>Select Your Color</h2>');
+}
+function age(){
+let d=prompt("Enter Date of Birth (YYYY-MM-DD):");
+if(d){
+let birth=new Date(d),today=new Date();
+if(isNaN(birth)||birth>today){alert("Invalid date");return;}
+let a=today.getFullYear()-birth.getFullYear();
+if(today.getMonth()<birth.getMonth()||(today.getMonth()==birth.getMonth()&&today.getDate()<birth.getDate()))a--;
+alert("Your Age: "+a+" Years");
+}
+}
+function filterTools(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none";
+});
+}
+</script>
+</body>
+</html>
